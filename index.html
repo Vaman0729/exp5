@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Search Suggestion</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #searchBox {
+            padding: 8px;
+            width: 250px;
+        }
+        #suggestions {
+            width: 250px;
+            margin: auto;
+            border: 1px solid #ccc;
+            display: none;
+            text-align: left;
+        }
+        .item {
+            padding: 8px;
+            cursor: pointer;
+        }
+        .item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function(){
+
+            $("#searchBox").keyup(function(){
+                let query = $(this).val();
+
+                if(query != "") {
+                    $.ajax({
+                        url: "search.php",   // Server-side file
+                        method: "POST",
+                        data: {search: query},
+                        success: function(data){
+                            $("#suggestions").fadeIn();
+                            $("#suggestions").html(data);
+                        }
+                    });
+                } else {
+                    $("#suggestions").fadeOut();
+                }
+            });
+
+            // Click on suggestion
+            $(document).on("click", ".item", function(){
+                $("#searchBox").val($(this).text());
+                $("#suggestions").fadeOut();
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+    <h2>AJAX Search Suggestion</h2>
+
+    <input type="text" id="searchBox" placeholder="Search here...">
+
+    <div id="suggestions"></div>
+
+</body>
+</html>
